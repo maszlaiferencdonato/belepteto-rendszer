@@ -85,6 +85,54 @@
             {
                 Console.WriteLine("Nem voltak többen, mint a menzán.");
             }
+
+
+
+            //7.feladat)
+            Console.WriteLine("7. feladat");
+            Console.Write("Egy tanuló azonosítója= ");
+            string keresettKod = Console.ReadLine();
+
+            string TanuloBelepes = "";
+            string TanuloKilepes = "";
+
+            for (int i = 0; i < sorok.Length; i++)
+            {
+                string[] adatok = sorok[i].Split(' ');
+                if (adatok[0] == keresettKod)
+                {
+                    if (adatok[2] == "1" && TanuloBelepes == "")
+                    {
+                        TanuloBelepes = adatok[1];
+                    }
+                    if (adatok[2] == "2")
+                    {
+                        TanuloKilepes = adatok[1];
+                    }
+                }
+            }
+
+            if (TanuloBelepes == "" || TanuloKilepes == "")
+            {
+                Console.WriteLine("Ilyen azonosítójú tanuló aznap nem volt az iskolában.");
+            }
+            else
+            {
+                int BelepesOra = int.Parse(TanuloBelepes.Substring(0, 2));
+                int BelepesPerc = int.Parse(TanuloBelepes.Substring(3, 2));
+                int KilepesOra = int.Parse(TanuloKilepes.Substring(0, 2));
+                int KilepesPerc = int.Parse(TanuloKilepes.Substring(3, 2));
+
+                int BelepesOsszPerc = BelepesOra * 60 + BelepesPerc;
+                int KilepesOsszPerc = KilepesOra * 60 + KilepesPerc;
+                int kulonbseg = KilepesOsszPerc - BelepesOsszPerc;
+
+                int ElteltOra = kulonbseg / 60;
+                int ElteltPerc = kulonbseg % 60;
+
+                Console.WriteLine($"A tanuló érkezése és távozása között {ElteltOra} óra {ElteltPerc} perc telt el.");
+            }
+            
         }
     }
 }
