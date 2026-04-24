@@ -52,6 +52,39 @@
 
             Console.WriteLine("4. feladat");
             Console.WriteLine($"A menzán aznap {ebedelokSzamlalo} tanuló ebédelt.");
+
+
+            //5.feladat)
+            List<string> kolcsonzok = new List<string>();
+
+            for (int i = 0; i < sorok.Length; i++)
+            {
+                string[] adatok = sorok[i].Split(' ');
+                if (adatok[2] == "4") 
+                {
+                    string aktTanulo = adatok[0];
+                    
+                    if (!kolcsonzok.Contains(aktTanulo))
+                    {
+                        kolcsonzok.Add(aktTanulo);
+                    }
+                }
+            }
+
+            int kolcsonzesekSzama = kolcsonzok.Count;
+
+            Console.WriteLine("5. feladat");
+            Console.WriteLine($"Aznap {kolcsonzesekSzama} tanuló kölcsönzött a könyvtárban.");
+
+            
+            if (kolcsonzesekSzama > ebedelokSzamlalo)
+            {
+                Console.WriteLine("Többen voltak, mint a menzán.");
+            }
+            else
+            {
+                Console.WriteLine("Nem voltak többen, mint a menzán.");
+            }
         }
     }
 }
