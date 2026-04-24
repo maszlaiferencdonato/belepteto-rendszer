@@ -36,6 +36,36 @@
             Console.WriteLine($"Az első tanuló {elsoIdo}-kor lépett be a főkapun.");
             Console.WriteLine($"Az utolsó tanuló {utolsoIdo}-kor lépett ki a főkapun.");
 
+            //3.feladat)
+           
+            StreamWriter sw = new StreamWriter("kesok.txt");
+
+            for (int i = 0; i < sorok.Length; i++)
+            {
+                string[] adatok = sorok[i].Split(' ');
+                string kod = adatok[0];
+                string ido = adatok[1];
+                int esemeny = int.Parse(adatok[2]);
+
+                if (esemeny == 1) 
+                {
+                  
+                    string[] idoReszek = ido.Split(':');
+                    int ora = int.Parse(idoReszek[0]);
+                    int perc = int.Parse(idoReszek[1]);
+
+                   
+                    int osszPerc = ora * 60 + perc;
+                    if (osszPerc > 470 && osszPerc <= 495)
+                    {
+                        sw.WriteLine(ido + " " + kod);
+                    }
+                }
+            }
+            sw.Close();
+
+           
+
 
             //4.feladat)
             int ebedelokSzamlalo = 0;
@@ -85,7 +115,7 @@
             {
                 Console.WriteLine("Nem voltak többen, mint a menzán.");
             }
-
+            //6.feladat)
 
 
             //7.feladat)
